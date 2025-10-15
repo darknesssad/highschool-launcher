@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HighSchool — Back Office</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root { font-family: system-ui, Arial, sans-serif; }
+    body { display:flex; align-items:center; justify-content:center; min-height:100dvh; margin:0; background:#f7f7f8; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:24px; max-width:520px; width:92%; box-shadow:0 6px 24px rgba(0,0,0,.06); }
+    .title { font-size:20px; font-weight:700; margin:0 0 8px; }
+    .hint { color:#6b7280; margin:0 0 16px; }
+    .url, .cred { font-size:13px; color:#374151; background:#f3f4f6; padding:8px 10px; border-radius:10px; word-break:break-all; margin-bottom:8px; }
+    .row { display:grid; gap:8px; grid-template-columns:1fr 1fr; margin-top:14px; }
+    button { padding:12px 14px; border-radius:12px; border:1px solid #e5e7eb; background:#111; color:#fff; font-weight:600; cursor:pointer; }
+    button.secondary { background:#fff; color:#111; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">HighSchool — Back Office</h1>
+    <p class="hint">Launch or copy your login link and credentials below.</p>
+    <div class="url" id="u">https://backmgr.highschool.com/</div>
+    <div class="cred"><strong>Username:</strong> Admin77</div>
+    <div class="cred"><strong>Password:</strong> Nirk7777</div>
+    <div class="row">
+      <button onclick="window.open(document.getElementById('u').textContent, '_blank', 'noopener,noreferrer')">Open Back Office</button>
+      <button class="secondary" onclick="copy()">Copy Link</button>
+    </div>
+  </main>
+  <script>
+    async function copy() {
+      const u = document.getElementById('u').textContent.trim();
+      try { await navigator.clipboard.writeText(u); alert('Copied!'); } catch { prompt('Copy the URL:', u); }
+    }
+  </script>
+</body>
+</html>
